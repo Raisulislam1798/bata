@@ -18,7 +18,7 @@ const JustLanded = () => {
                 <p className='flex justify-center items-center text-xs border-b text-black'>Shop all Casuals <FaArrowRightLong /></p>
             </div>
             <div className="w-fit max-w-full rounded-full   text-xs bg-neutral-100 p-1 ">
-                <div className="flex flex-row overflow-x-auto w-screen lg:w-fit items-center   gap-1 ">
+                <div className="flex flex-row overflow-x-auto w-screen md:w-fit items-center    gap-1 ">
                     <div
                         onClick={() => setbtn("1")}
                         className={`cursor-pointer rounded-full px-5 py-2.5 font-medium ${btn === "1" ? "bg-black text-white" : "bg-transparent text-neutral-700"

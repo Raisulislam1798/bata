@@ -2,8 +2,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import React from 'react';
 import { CiHeart } from 'react-icons/ci';
-import { FiArrowRight, FiShoppingBag } from 'react-icons/fi';
-import { RiAccountCircleLine } from 'react-icons/ri';
+import { FiArrowRight, FiChevronRight, FiShoppingBag } from 'react-icons/fi';
+import { RiAccountCircleLine, RiMenu3Line } from 'react-icons/ri';
 
 const Navbar = () => {
 
@@ -42,9 +42,90 @@ const Navbar = () => {
         </>
     );
     return (
-        <div className='w-full h-15 relative '>
-            <div className='py-2 flex itc justify-between max-w-6xl mx-auto items-center '>
-                <label className="input rounded-full bg-slate-50 w-60 border-none">
+        <div className='w-full h-12 lg:h-24 relative sticky top-0 z-50 bg-white '>
+            <div className='py-2 flex  justify-between max-w-6xl mx-auto items-center '>
+                <div className="drawer lg:hidden">
+                    <input id="my-drawer-1" type="checkbox" className="drawer-toggle" />
+                    <div className="drawer-content">
+                        {/* Page content here */}
+                        <label htmlFor="my-drawer-1" className="btn drawer-button border-none bg-transparent"><RiMenu3Line className='' /></label>
+                    </div>
+                    <div className="drawer-side">
+                        <label htmlFor="my-drawer-1" aria-label="close sidebar" className="drawer-overlay"></label>
+                        <ul className="menu bg-base-200 min-h-full w-80 p-4">
+                            {/* Sidebar content here */}
+
+                            <li><a className='w-full py-1.5 border-b border-neutral-200'>DISCOUNTED PRODUCT</a></li>
+
+                            <li><a className='w-full py-1.5 border-b border-neutral-200'>SNEAKER STUDIO</a></li>
+
+                            <div className="drawer">
+                                <input id="my-drawer-2" type="checkbox" className="drawer-toggle" />
+                                <div className="drawer-content ">
+                                    {/* Page content here */}
+                                    <label htmlFor="my-drawer-2" className="btn drawer-button border-none w-full"><a className='w-full py-1.5 border-b border-neutral-200 flex justify-between'>BRANDS <FiChevronRight /></a></label>
+                                </div>
+                                <div className="drawer-side">
+                                    <label htmlFor="my-drawer-1" aria-label="close sidebar" className="drawer-overlay"></label>
+                                    <ul className="menu bg-base-200 min-h-full w-80 p-4">
+                                        {/* Sidebar content here */}
+                                        <li><a>Sidebar Item 1</a></li>
+                                        <li><a>Sidebar Item 2</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <li><a>BRANDS <FiChevronRight /></a></li>
+                            <li><a>MEN <FiChevronRight /></a></li>
+                            <li><a>WOMEN <FiChevronRight /></a></li>
+                            <li><a>CHILDREN <FiChevronRight /></a></li>
+                            <li><a>ACCESSORIES <FiChevronRight /></a></li>
+                            <li><a>DIGITAL VOUCHERS</a></li>
+                            <li><a>BATA CLUB <FiChevronRight /></a></li>
+                            <li><a>INVESTORS</a></li>
+                            <ul className="menu w-full gap-1 px-6 py-5 text-sm text-neutral-500">
+                                <li>
+                                    <a href={"../login"} className="flex items-center gap-4 px-0 py-2.5 hover:bg-transparent hover:text-neutral-900">
+                                        <svg className="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+                                            <circle cx="12" cy="8" r="3.5" />
+                                            <path d="M5.5 19.5a6.5 6.5 0 0 1 13 0" />
+                                        </svg>
+                                        Sign In
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" className="flex items-center gap-4 px-0 py-2.5 hover:bg-transparent hover:text-neutral-900">
+                                        <svg className="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+                                            <path d="M12 20s-7-4.6-9.2-9.2A5.3 5.3 0 0 1 12 5.7a5.3 5.3 0 0 1 9.2 5.1C19 15.4 12 20 12 20Z" />
+                                        </svg>
+                                        My Wishlists
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" className="flex items-center gap-4 px-0 py-2.5 hover:bg-transparent hover:text-neutral-900">
+                                        <svg className="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+                                            <path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 1 1 13 0c0 5.2-6.5 11-6.5 11Z" />
+                                            <circle cx="12" cy="10" r="2.2" />
+                                        </svg>
+                                        Find A Store
+                                    </a>
+                                </li>
+                                <li>
+                                    <a  className="flex items-center gap-4 px-0 py-2.5 hover:bg-transparent hover:text-neutral-900">
+                                        <svg className="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+                                            <path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2c1.1.4 2.3.6 3.6.6a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.4a1 1 0 0 1 1 1c0 1.3.2 2.5.6 3.6a1 1 0 0 1-.2 1L6.6 10.8Z" />
+                                        </svg>
+                                        Customer care: 09666200300
+                                    </a>
+                                </li>
+                            </ul>
+                        </ul>
+                    </div>
+                </div>
+
+
+
+
+                <label className="input rounded-full bg-slate-50 w-60 border-none hidden lg:flex">
                     <svg className="h-[1em] opacity-50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                         <g
                             strokeLinejoin="round"
@@ -66,14 +147,14 @@ const Navbar = () => {
 
                 <div className='flex gap-3 text-xl'>
                     <Link href={"../login"}> <RiAccountCircleLine /></Link>
-                    <CiHeart />
-                    <FiShoppingBag />
+                    <CiHeart className='hidden lg:block' />
+                    <FiShoppingBag href='/'/>
                 </div>
 
 
             </div>
 
-            <div className='w-full h-10 border-t  border-gray-200 pt-4 shadow-sm '>
+            <div className='w-full h-10 border-t  border-gray-200 pt-4 shadow-sm hidden lg:block '>
                 <div className='  max-w-7xl mx-auto text-xs flex justify-center gap-7 items-center '>
                     {navLinks}
 
@@ -840,7 +921,7 @@ const Navbar = () => {
 
                                     Bata Club Benefits
                                 </Link>
-                               
+
                             </div>
                         </div>
                     </div>
