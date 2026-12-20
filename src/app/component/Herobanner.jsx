@@ -3,7 +3,7 @@ import React from 'react';
 
 const Herobanner = () => {
     return (
-        <div className='mt-9'>
+        <div className=''>
             <div className="carousel w-full">
                 <div id="slide1" className="carousel-item relative w-full">
                     <Image

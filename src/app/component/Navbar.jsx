@@ -1,11 +1,14 @@
+'use client'
 import Image from 'next/image';
 import Link from 'next/link';
-import React from 'react';
-import { CiHeart } from 'react-icons/ci';
+import React, { useState } from 'react';
+import { BsGraphUpArrow } from 'react-icons/bs';
+import { CiHeart, CiSearch } from 'react-icons/ci';
 import { FiArrowRight, FiChevronRight, FiShoppingBag } from 'react-icons/fi';
 import { RiAccountCircleLine, RiMenu3Line } from 'react-icons/ri';
 
 const Navbar = () => {
+    const [search, setSearch] = useState(false)
 
     const navLinks = (
         <>
@@ -110,7 +113,7 @@ const Navbar = () => {
                                     </a>
                                 </li>
                                 <li>
-                                    <a  className="flex items-center gap-4 px-0 py-2.5 hover:bg-transparent hover:text-neutral-900">
+                                    <a className="flex items-center gap-4 px-0 py-2.5 hover:bg-transparent hover:text-neutral-900">
                                         <svg className="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
                                             <path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2c1.1.4 2.3.6 3.6.6a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.4a1 1 0 0 1 1 1c0 1.3.2 2.5.6 3.6a1 1 0 0 1-.2 1L6.6 10.8Z" />
                                         </svg>
@@ -125,7 +128,7 @@ const Navbar = () => {
 
 
 
-                <label className="input rounded-full bg-slate-50 w-60 border-none hidden lg:flex">
+                <label onClick={() => setSearch(!search)} className="input rounded-full  bg-slate-50 w-60 border-none hidden lg:flex">
                     <svg className="h-[1em] opacity-50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                         <g
                             strokeLinejoin="round"
@@ -138,8 +141,88 @@ const Navbar = () => {
                             <path d="m21 21-4.3-4.3"></path>
                         </g>
                     </svg>
-                    <input type="search" required placeholder="Search" />
+                    <input type="search"  required placeholder="Search" />
                 </label>
+
+                <div className={`w-full fixed inset-0 z-50 transition-all duration-200 ${search ? " opacity-100 pointer-events-auto" : " opacity-0 pointer-events-none"}`}>
+
+                    <div className="w-screen  bg-white px-6 pb-8 pt-5 shadow-lg">
+                        <div className="mx-auto max-w-4xl">
+
+                            <div className="flex items-center gap-3 border-b border-neutral-200 pb-3">
+                                <CiSearch className='text-2xl' />
+
+                                <input
+                                    type="text"
+                                    placeholder="Search shoes, bags and more"
+                                    className="w-full bg-transparent text-sm text-neutral-800 placeholder:text-neutral-400 focus:outline-none"
+                                />
+
+                                <span className="shrink-0 rounded border border-neutral-200 px-1.5 py-0.5 text-[10px] font-medium text-neutral-400">
+                                    Esc
+                                </span>
+
+                                <button
+                                    type="button"
+                                    onClick={() => setSearch(!search)}
+                                    className="shrink-0 cursor-pointer p-1 text-neutral-500 hover:text-neutral-900"
+                                >
+                                    x
+                                </button>
+                            </div>
+
+
+                            <div className="mt-5">
+                                <div className="mb-3 flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-neutral-500">
+                                    <BsGraphUpArrow />
+                                    <span>POPULAR SEARCHES</span>
+                                </div>
+
+                                <div className="flex flex-wrap gap-2">
+                                    <button
+                                        type="button"
+                                        className="cursor-pointer rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-xs text-neutral-600  hover:border-neutral-900 hover:text-neutral-900"
+                                    >
+                                        Power
+                                    </button>
+                                    <button
+                                        type="button"
+                                        className="cursor-pointer rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-xs text-neutral-600  hover:border-neutral-900 hover:text-neutral-900"
+                                    >
+                                        Northstar
+                                    </button>
+                                    <button
+                                        type="button"
+                                        className="cursor-pointer rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-xs text-neutral-600  hover:border-neutral-900 hover:text-neutral-900"
+                                    >
+                                        Loafer
+                                    </button>
+                                    <button
+                                        type="button"
+                                        className="cursor-pointer rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-xs text-neutral-600  hover:border-neutral-900 hover:text-neutral-900"
+                                    >
+                                        Sandal
+                                    </button>
+                                    <button
+                                        type="button"
+                                        className="cursor-pointer rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-xs text-neutral-600  hover:border-neutral-900 hover:text-neutral-900"
+                                    >
+                                        Heel
+                                    </button>
+                                    <button
+                                        type="button"
+                                        className="cursor-pointer rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-xs text-neutral-600  hover:border-neutral-900 hover:text-neutral-900"
+                                    >
+                                        Casual Shoe
+                                    </button>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
 
                 <Link href={"/"}>
                     <Image src={"/bata pmg.png"} alt='bata png' width={200} height={150} className='-ml-20' />
@@ -148,7 +231,7 @@ const Navbar = () => {
                 <div className='flex gap-3 text-xl'>
                     <Link href={"../login"}> <RiAccountCircleLine /></Link>
                     <CiHeart className='hidden lg:block' />
-                    <FiShoppingBag href='/'/>
+                    <FiShoppingBag href='/' />
                 </div>
 
 

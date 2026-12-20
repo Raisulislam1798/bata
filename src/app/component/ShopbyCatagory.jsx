@@ -9,7 +9,7 @@ const ShopyCatagory = () => {
             <div className='grid grid-cols-2 lg:grid-cols-4 gap-2'>
                 <Link
                     href={"/"}
-                    className="group block w-full min-w-20 rounded-3xl bg-mist-100 p-5  "
+                    className="group  w-full min-w-20 rounded-3xl bg-mist-100 p-5  "
                 >
                     <div className="flex h-64 w-full items-center justify-center overflow-hidden rounded-2xl">
                         <Image
@@ -34,9 +34,10 @@ const ShopyCatagory = () => {
                         </span>
                     </div>
                 </Link>
+
                 <Link
                     href={"/"}
-                    className="group block w-full min-w-20 rounded-3xl bg-pink-100 p-5  "
+                    className="group  w-full min-w-20 rounded-3xl bg-pink-100 p-5  "
                 >
                     <div className="flex h-64 w-full items-center justify-center overflow-hidden rounded-2xl">
                         <Image
@@ -61,9 +62,10 @@ const ShopyCatagory = () => {
                         </span>
                     </div>
                 </Link>
+
                 <Link
                     href={"/"}
-                    className="group block w-full min-w-20 rounded-3xl bg-amber-100 p-5  "
+                    className="group  w-full min-w-20 rounded-3xl bg-amber-100 p-5  "
                 >
                     <div className="flex h-64 w-full items-center justify-center overflow-hidden rounded-2xl">
                         <Image
@@ -88,9 +90,10 @@ const ShopyCatagory = () => {
                         </span>
                     </div>
                 </Link>
+
                 <Link
                     href={"/"}
-                    className="group block w-full min-w-20 rounded-3xl bg-emerald-50 p-5  "
+                    className="group  w-full min-w-20 rounded-3xl bg-emerald-50 p-5  "
                 >
                     <div className="flex h-64 w-full items-center justify-center overflow-hidden rounded-2xl">
                         <Image
