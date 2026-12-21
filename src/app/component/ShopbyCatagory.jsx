@@ -93,7 +93,7 @@ const ShopyCatagory = () => {
 
                 <Link
                     href={"/"}
-                    className="group  w-full min-w-20 rounded-3xl bg-emerald-50 p-5  "
+                    className="group  w-full min-w-20 overflow-hidden rounded-3xl bg-emerald-50 p-5  "
                 >
                     <div className="flex h-64 w-full items-center justify-center overflow-hidden rounded-2xl">
                         <Image
@@ -108,12 +108,12 @@ const ShopyCatagory = () => {
                     <div className="mt-4 flex items-end justify-between gap-3">
                         <div>
                             <h3 className="text-2xl font-semibold tracking-tight text-gray-900">
-                                AAccessories
+                                Accessories
                             </h3>
                             <p className="mt-1 text-sm text-gray-500">206 style</p>
                         </div>
 
-                        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-gray-900 shadow-xs ">
+                        <span className="flex h-11 w-11  shrink-0 items-center justify-center rounded-full bg-white text-gray-900 shadow-xs ">
                             →
                         </span>
                     </div>
